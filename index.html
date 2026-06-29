@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<meta name="theme-color"
+content="#12061d">
+
+<meta name="description"
+content="Namika V8 ❤️">
+
+<title>Namika V8 ❤️</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap"
+rel="stylesheet">
+
+<style>
+
+/*==============================
+      RESET
+==============================*/
+
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:
+
+linear-gradient(
+135deg,
+#06060b,
+#12081d,
+#1b1035,
+#26124a);
+
+color:#ffffff;
+
+overflow-x:hidden;
+
+min-height:100vh;
+
+position:relative;
+
+}
+
+/*==============================
+      SCROLLBAR
+==============================*/
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#111;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#ff4da6;
+
+border-radius:20px;
+
+}
+
+/*==============================
+      LINKS
+==============================*/
+
+a{
+
+text-decoration:none;
+
+color:inherit;
+
+}
+
+button{
+
+border:none;
+
+outline:none;
+
+cursor:pointer;
+
+font-family:inherit;
+
+}
+
+img{
+
+display:block;
+
+width:100%;
+
+}
+
+.hidden{
+
+display:none !important;
+
+}
+
+/*==============================
+      CONTAINER
+==============================*/
+
+.container{
+
+width:min(1180px,92%);
+
+margin:auto;
+
+}
+
+section{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:90px 20px;
+
+position:relative;
+
+}
+
+/*==============================
+      AURORA
+==============================*/
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+background:
+
+radial-gradient(circle at 15% 20%,rgba(255,0,150,.20),transparent 35%),
+
+radial-gradient(circle at 85% 15%,rgba(115,0,255,.18),transparent 35%),
+
+radial-gradient(circle at 50% 90%,rgba(0,180,255,.15),transparent 45%);
+
+filter:blur(90px);
+
+animation:aurora 12s linear infinite alternate;
+
+z-index:-3;
+
+}
+
+@keyframes aurora{
+
+0%{
+
+transform:
+
+translate(-40px,-20px)
+
+scale(1);
+
+}
+
+50%{
+
+transform:
+
+translate(40px,25px)
+
+scale(1.12);
+
+}
+
+100%{
+
+transform:
+
+translate(-20px,35px)
+
+scale(1);
+
+}
+
+}
+
+/*==============================
+      GLASS CARD
+==============================*/
+
+.glass{
+
+background:
+
+rgba(255,255,255,.08);
+
+backdrop-filter:
+
+blur(22px);
+
+-webkit-backdrop-filter:
+
+blur(22px);
+
+border:
+
+1px solid rgba(255,255,255,.15);
+
+border-radius:28px;
+
+box-shadow:
+
+0 10px 40px rgba(0,0,0,.35),
+
+0 0 25px rgba(255,0,180,.15);
+
+}
+
+/*==============================
+      TITLES
+==============================*/
+
+.title{
+
+font-family:
+
+'Great Vibes',cursive;
+
+font-size:
+
+clamp(55px,8vw,95px);
+
+text-align:center;
+
+margin-bottom:18px;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#ffffff,
+
+#ffd7ef,
+
+#ff73bf);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+.subtitle{
+
+font-size:18px;
+
+line-height:1.9;
+
+text-align:center;
+
+max-width:700px;
+
+margin:auto;
+
+opacity:.9;
+
+}
+
+/*==============================
+      BUTTON
+==============================*/
+
+.btn{
+
+padding:
+
+16px 42px;
+
+border-radius:
+
+999px;
+
+font-size:17px;
+
+font-weight:600;
+
+color:white;
+
+background:
+
+linear-gradient(
+
+135deg,
+
+#ff4da6,
+
+#8b5cff);
+
+transition:.35s;
+
+box-shadow:
+
+0 15px 35px rgba(255,0,170,.35);
+
+}
+
+.btn:hover{
+
+transform:
+
+translateY(-4px)
+
+scale(1.05);
+
+box-shadow:
+
+0 22px 45px rgba(255,0,170,.45);
+
+}
+/*==============================
+        LOADER
+==============================*/
+
+#loader{
+
+position:fixed;
+
+inset:0;
+
+background:
+linear-gradient(
+135deg,
+#06060b,
+#12081d,
+#26124a);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+z-index:99999;
+
+transition:.8s;
+
+}
+
+.loader-heart{
+
+font-size:72px;
+
+animation:heartbeat 1s infinite;
+
+}
+
+.loader-title{
+
+margin-top:20px;
+
+font-size:22px;
+
+font-weight:600;
+
+letter-spacing:2px;
+
+}
+
+.loader-sub{
+
+margin-top:8px;
+
+opacity:.8;
+
+font-size:15px;
+
+}
+
+.loader-bar{
+
+margin-top:25px;
+
+width:280px;
+
+height:8px;
+
+background:rgba(255,255,255,.12);
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+.loader-fill{
+
+height:100%;
+
+width:0%;
+
+border-radius:20px;
+
+background:
+
+linear-gradient(
+90deg,
+#ff4da6,
+#ff9cd7,
+#8b5cff);
+
+}
+
+@keyframes heartbeat{
+
+0%,100%{
+
+transform:scale(1);
+
+}
+
+25%{
+
+transform:scale(1.15);
+
+}
+
+50%{
+
+transform:scale(.95);
+
+}
+
+75%{
+
+transform:scale(1.12);
+
+}
+
+}
+
+/*==============================
+      FLOATING HEARTS
+==============================*/
+
+.hearts{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:-1;
+
+}
+
+.heart{
+
+position:absolute;
+
+bottom:-60px;
+
+animation:heartFloat linear forwards;
+
+opacity:.8;
+
+}
+
+@keyframes heartFloat{
+
+0%{
+
+transform:
+
+translateY(0)
+
+scale(.5);
+
+opacity:0;
+
+}
+
+15%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+
+translateY(-120vh)
+
+rotate(360deg)
+
+scale(1.4);
+
+opacity:0;
+
+}
+
+}
+
+/*==============================
+        PETALS
+==============================*/
+
+.petals{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:-1;
+
+}
+
+.petal{
+
+position:absolute;
+
+bottom:-80px;
+
+font-size:20px;
+
+animation:petalFall linear forwards;
+
+opacity:.9;
+
+}
+
+@keyframes petalFall{
+
+0%{
+
+transform:
+
+translateY(0)
+
+rotate(0deg);
+
+}
+
+100%{
+
+transform:
+
+translateY(-120vh)
+
+translateX(80px)
+
+rotate(720deg);
+
+opacity:0;
+
+}
+
+}
+
+/*==============================
+        SPARKLES
+==============================*/
+
+.sparkles{
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:-2;
+
+}
+
+.sparkle{
+
+position:absolute;
+
+width:4px;
+
+height:4px;
+
+border-radius:50%;
+
+background:white;
+
+box-shadow:
+
+0 0 15px white;
+
+animation:twinkle 2.5s infinite;
+
+}
+
+@keyframes twinkle{
+
+0%,100%{
+
+opacity:.2;
+
+transform:scale(.7);
+
+}
+
+50%{
+
+opacity:1;
+
+transform:scale(1.8);
+
+}
+
+}
+
+/*==============================
+          STARS
+==============================*/
+
+.stars{
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+z-index:-3;
+
+}
+
+.star{
+
+position:absolute;
+
+width:2px;
+
+height:2px;
+
+background:#fff;
+
+border-radius:50%;
+
+animation:blink 3s infinite;
+
+}
+
+@keyframes blink{
+
+0%,100%{
+
+opacity:.2;
+
+}
+
+50%{
+
+opacity:1;
+
+}
+
+}
+
+/*==============================
+       MUSIC BUTTON
+==============================*/
+
+.music-btn{
+
+position:fixed;
+
+right:20px;
+
+bottom:20px;
+
+width:60px;
+
+height:60px;
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:24px;
+
+background:
+
+linear-gradient(
+135deg,
+#ff4da6,
+#8b5cff);
+
+box-shadow:
+
+0 10px 30px rgba(255,0,170,.35);
+
+z-index:999;
+
+transition:.3s;
+
+}
+
+.music-btn:hover{
+
+transform:scale(1.08);
+
+}
+/*==============================
+        HERO SECTION
+==============================*/
+
+.hero{
+
+text-align:center;
+
+}
+
+.hero-card{
+
+padding:65px 45px;
+
+max-width:900px;
+
+margin:auto;
+
+}
+
+.hero h1{
+
+font-family:'Great Vibes',cursive;
+
+font-size:clamp(60px,9vw,105px);
+
+margin-bottom:18px;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+line-height:1.9;
+
+opacity:.92;
+
+max-width:700px;
+
+margin:0 auto 35px;
+
+}
+
+.hero-buttons{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:18px;
+
+flex-wrap:wrap;
+
+}
+
+/*==============================
+      FLOAT MUSIC BUTTON
+==============================*/
+
+.music-btn{
+
+position:fixed;
+
+right:22px;
+
+bottom:22px;
+
+width:60px;
+
+height:60px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+border-radius:50%;
+
+background:
+
+linear-gradient(
+135deg,
+#ff4da6,
+#8b5cff);
+
+font-size:24px;
+
+cursor:pointer;
+
+box-shadow:
+
+0 10px 35px rgba(255,0,170,.35);
+
+transition:.35s;
+
+z-index:999;
+
+}
+
+.music-btn:hover{
+
+transform:
+
+scale(1.08);
+
+}
+
+/*==============================
+        GALLERY
+==============================*/
+
+.gallery{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(230px,1fr));
+
+gap:22px;
+
+margin-top:45px;
+
+}
+
+.gallery img{
+
+height:300px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+cursor:pointer;
+
+transition:.4s;
+
+box-shadow:
+
+0 10px 35px rgba(0,0,0,.35);
+
+}
+
+.gallery img:hover{
+
+transform:
+
+translateY(-8px)
+scale(1.04);
+
+}
+
+/*==============================
+      IMAGE VIEWER
+==============================*/
+
+.viewer{
+
+position:fixed;
+
+inset:0;
+
+background:
+
+rgba(0,0,0,.92);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+opacity:0;
+
+visibility:hidden;
+
+transition:.35s;
+
+z-index:99999;
+
+}
+
+.viewer.active{
+
+opacity:1;
+
+visibility:visible;
+
+}
+
+.viewer img{
+
+max-width:90%;
+
+max-height:85%;
+
+border-radius:18px;
+
+}
+
+.viewer-close{
+
+position:absolute;
+
+top:25px;
+
+right:25px;
+
+font-size:42px;
+
+cursor:pointer;
+
+}
+
+/*==============================
+      LOVE LETTER
+==============================*/
+
+.letter{
+
+padding:55px 40px;
+
+max-width:800px;
+
+margin:auto;
+
+text-align:center;
+
+}
+
+.letter-text{
+
+font-size:18px;
+
+line-height:2;
+
+white-space:pre-line;
+
+margin-top:30px;
+
+}
+
+/*==============================
+      END SCREEN
+==============================*/
+
+.ending{
+
+text-align:center;
+
+}
+
+.ending h2{
+
+font-family:'Great Vibes',cursive;
+
+font-size:70px;
+
+margin-bottom:25px;
+
+}
+
+.ending p{
+
+font-size:18px;
+
+line-height:1.9;
+
+max-width:650px;
+
+margin:auto;
+
+opacity:.9;
+
+}
+</style>
+
+</head>
+
+<body>
+
+<!--==========================
+        LOADER
+===========================-->
+
+<div id="loader">
+
+    <div class="loader-heart">❤️</div>
+
+    <div class="loader-text">
+        Namika V8 Loading...
+    </div>
+
+    <div class="loader-progress">
+
+        <div
+        id="loaderFill"
+        class="loader-fill"></div>
+
+    </div>
+
+</div>
+
+<!--==========================
+      BACKGROUND EFFECTS
+===========================-->
+
+<div class="stars"
+id="stars"></div>
+
+<div class="hearts"
+id="hearts"></div>
+
+<div class="petals"
+id="petals"></div>
+
+<div class="sparkles"
+id="sparkles"></div>
+
+<!--==========================
+        MUSIC
+===========================-->
+
+<audio
+id="bgMusic"
+loop
+preload="auto">
+
+<source
+src="assets/bairan.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<div
+class="music-btn"
+id="musicBtn">
+
+🎵
+
+</div>
+
+<!--==========================
+        HERO
+===========================-->
+
+<section
+class="hero"
+id="hero">
+
+<div
+class="container">
+
+<div
+class="hero-card glass">
+
+<h1>
+
+Hii Bachha ❤️
+
+</h1>
+
+<p>
+
+Pata hai...
+
+Ye website banana itna mushkil nahi tha...
+
+Mushkil ye tha...
+
+Har section me woh feeling kaise daalu...
+
+Jo main aapko feel karwana chahta hu. ❤️
+
+</p>
+
+<div
+class="hero-buttons">
+
+<button
+class="btn"
+id="startBtn">
+
+Start Surprise ✨
+
+</button>
+
+<button
+class="btn"
+id="galleryBtn">
+
+Memories 📸
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==========================
+        INTRO
+===========================-->
+
+<section
+id="intro"
+class="hidden">
+
+<div
+class="container">
+
+<div
+class="glass letter">
+
+<h2 class="title">
+
+Ek Chhoti Si Baat ❤️
+
+</h2>
+
+<p
+id="typewriter"
+class="letter-text">
+
+</p>
+
+<button
+class="btn"
+id="nextBtn">
+
+Next ❤️
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==========================
+      GALLERY
+===========================-->
+
+<section
+id="gallery"
+class="hidden">
+
+<div
+class="container">
+
+<h2 class="title">
+
+Humari Yaadein 📸
+
+</h2>
+
+<div
+class="gallery">
+
+<img src="assets/image1.jpg">
+
+<img src="assets/image2.jpg">
+
+<img src="assets/image3.jpg">
+
+<img src="assets/image4.jpg">
+
+<img src="assets/image5.jpg">
+
+<img src="assets/image6.jpg">
+
+<img src="assets/image7.jpg">
+
+<img src="assets/image8.jpg">
+
+<img src="assets/image9.jpg">
+
+</div>
+
+<br><br>
+
+<button
+class="btn"
+id="letterBtn">
+
+Next Surprise ❤️
+
+</button>
+
+</div>
+
+</section>
+<!--==========================
+      LOVE LETTER
+===========================-->
+
+<section
+id="letter"
+class="hidden">
+
+<div class="container">
+
+<div class="glass letter">
+
+<h2 class="title">
+
+Bas Tere Liye ❤️
+
+</h2>
+
+<p
+id="letterText"
+class="letter-text">
+
+</p>
+
+<br>
+
+<button
+class="btn"
+id="endingBtn">
+
+Last Surprise ✨
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==========================
+      ENDING
+===========================-->
+
+<section
+id="ending"
+class="hidden">
+
+<div class="container">
+
+<div class="glass ending">
+
+<h2>
+
+Thank You ❤️
+I LOVE YOU MERA BACHHA😘😘💞💞
+</h2>
+
+<p>
+
+Bas itna hi tha...
+
+Agar aap yaha tak aa gaye ho...
+
+To thank you mera bachha😘😘...
+
+Ye website sirf code nahi hai...
+
+Ye meri feelings ka ek chhota sa part hai...
+
+Aur haan...
+
+Waise ekk baat smile kar raho ho yaa nhi?😁💞
+
+</p>
+
+<br>
+
+<button
+class="btn"
+onclick="location.reload()">
+
+Again ❤️
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==========================
+      IMAGE VIEWER
+===========================-->
+
+<div
+class="viewer"
+id="viewer">
+
+<span
+class="viewer-close"
+id="closeViewer">
+
+✕
+
+</span>
+
+<img
+id="viewerImage"
+src="">
+
+</div>
+
+<!--==========================
+        SCRIPT
+===========================-->
+
+<script>
+
+const loader=document.getElementById("loader");
+
+const loaderFill=document.getElementById("loaderFill");
+
+const bgMusic=document.getElementById("bgMusic");
+
+const musicBtn=document.getElementById("musicBtn");
+
+const hero=document.getElementById("hero");
+
+const intro=document.getElementById("intro");
+
+const gallery=document.getElementById("gallery");
+
+const letter=document.getElementById("letter");
+
+const ending=document.getElementById("ending");
+
+const startBtn=document.getElementById("startBtn");
+
+const galleryBtn=document.getElementById("galleryBtn");
+
+const nextBtn=document.getElementById("nextBtn");
+
+const letterBtn=document.getElementById("letterBtn");
+
+const endingBtn=document.getElementById("endingBtn");
+
+const typewriter=document.getElementById("typewriter");
+
+const letterText=document.getElementById("letterText");
+
+const viewer=document.getElementById("viewer");
+
+const viewerImage=document.getElementById("viewerImage");
+
+const closeViewer=document.getElementById("closeViewer");
+
+const galleryImages=document.querySelectorAll(".gallery img");
+
+let progress=0;
+
+const load=setInterval(()=>{
+
+progress++;
+
+loaderFill.style.width=progress+"%";
+
+if(progress>=100){
+
+clearInterval(load);
+
+setTimeout(()=>{
+
+loader.style.display="none";
+
+},500);
+
+}
+
+},20);
+/*==============================
+      TYPEWRITER TEXT
+==============================*/
+
+const introMessage=`Hii Bachha ❤️
+
+Pata hai...
+
+Ye website sirf HTML, CSS aur JavaScript se nahi bani...
+
+Isme thoda sa waqt...
+thodi si mehnat...
+aur bahut saari feelings lagi hain.
+jo shayad aapko feel ho rahi hongi...
+aur main unhe exprees nhi kr paaya kbhi
+
+Ab chalo...
+Main aapko ek chhoti si journey par le chalta hu... ✨`;
+
+const letterMessage=`Meri pyaari bachha 😘
+
+Kabhi kabhi words kam pad jaate hain...
+
+Par phir bhi ek baat bolunga...
+
+Thank You sweetheart💞😘...
+
+Meri life me aane ke liye.
+
+aap jbb cute wali smile karte ho na...
+
+To genuinely din achha ho jata hai. 😊
+
+Bas hamesha aise hi rehna...
+
+Aur jab bhi ye website khole...
+
+Ek baar smile zarur karna.
+
+💞
+I ALWAYS LOVE YOU NAMIKA KI MUMMY 😘😘💞💞`;
+
+function typeText(element,text,callback){
+
+element.textContent="";
+
+let i=0;
+
+const timer=setInterval(()=>{
+
+element.textContent+=text.charAt(i);
+
+i++;
+
+if(i>=text.length){
+
+clearInterval(timer);
+
+if(callback) callback();
+
+}
+
+},35);
+
+}
+
+/*==============================
+      MUSIC
+==============================*/
+
+let musicPlaying=false;
+
+musicBtn.onclick=()=>{
+
+if(!musicPlaying){
+
+bgMusic.play().catch(()=>{});
+
+musicBtn.innerHTML="🔊";
+
+musicPlaying=true;
+
+}else{
+
+bgMusic.pause();
+
+musicBtn.innerHTML="🎵";
+
+musicPlaying=false;
+
+}
+
+};
+
+/*==============================
+      PAGE FLOW
+==============================*/
+
+startBtn.onclick=()=>{
+
+hero.classList.add("hidden");
+
+intro.classList.remove("hidden");
+
+typeText(typewriter,introMessage);
+
+bgMusic.play().catch(()=>{});
+
+musicPlaying=true;
+
+musicBtn.innerHTML="🔊";
+
+};
+
+nextBtn.onclick=()=>{
+
+intro.classList.add("hidden");
+
+gallery.classList.remove("hidden");
+
+};
+
+letterBtn.onclick=()=>{
+
+gallery.classList.add("hidden");
+
+letter.classList.remove("hidden");
+
+typeText(letterText,letterMessage);
+
+};
+
+endingBtn.onclick=()=>{
+
+letter.classList.add("hidden");
+
+ending.classList.remove("hidden");
+
+};
+
+/*==============================
+      IMAGE VIEWER
+==============================*/
+
+galleryImages.forEach((img)=>{
+
+img.onclick=()=>{
+
+viewer.classList.add("active");
+
+viewerImage.src=img.src;
+
+};
+
+});
+
+closeViewer.onclick=()=>{
+
+viewer.classList.remove("active");
+
+};
+
+viewer.onclick=(e)=>{
+
+if(e.target===viewer){
+
+viewer.classList.remove("active");
+
+}
+
+};
+/*==============================
+      STARS
+==============================*/
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<120;i++){
+
+const star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"%";
+
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*3+"s";
+
+star.style.opacity=Math.random();
+
+stars.appendChild(star);
+
+}
+
+/*==============================
+      HEARTS
+==============================*/
+
+const hearts=document.getElementById("hearts");
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.fontSize=(18+Math.random()*22)+"px";
+
+heart.style.animationDuration=(6+Math.random()*5)+"s";
+
+hearts.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},12000);
+
+},700);
+
+/*==============================
+      PETALS
+==============================*/
+
+const petals=document.getElementById("petals");
+
+setInterval(()=>{
+
+const petal=document.createElement("div");
+
+petal.className="petal";
+
+petal.innerHTML="🌸";
+
+petal.style.left=Math.random()*100+"%";
+
+petal.style.animationDuration=(8+Math.random()*5)+"s";
+
+petals.appendChild(petal);
+
+setTimeout(()=>{
+
+petal.remove();
+
+},14000);
+
+},900);
+
+/*==============================
+      SPARKLES
+==============================*/
+
+const sparkles=document.getElementById("sparkles");
+
+for(let i=0;i<40;i++){
+
+const sparkle=document.createElement("div");
+
+sparkle.className="sparkle";
+
+sparkle.style.left=Math.random()*100+"%";
+
+sparkle.style.top=Math.random()*100+"%";
+
+sparkle.style.animationDelay=Math.random()*3+"s";
+
+sparkles.appendChild(sparkle);
+
+}
+
+console.log("❤️ Namika V8 Loaded Successfully ❤️");
+
+</script>
+
+</body>
+
+</html>
